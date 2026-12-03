@@ -1,0 +1,20 @@
+======================================================================
+ PSP0.1 · Programa 2 — Contador de LOC, Partes e Ítems (C#)
+======================================================================
+Ruta analizada : c:\Users\piper\Downloads\PSP.01\src\Programa1.Estadistica
+Archivos .cs   : 10
+
+Parte (Clase/Tipo)             Tipo        Ítems  LOC Parte  Total LOC
+----------------------------------------------------------------------
+Aplicacion                     class           1         19
+CalculadoraEstadistica         class           3         27
+ConsolaUI                      class           6         28
+DatosInsuficientesException    class           1          2
+DatosInvalidosException        class           1          4
+LectorArchivoNumeros           class           3         25
+ListaEnlazada                  class           3         17
+Nodo                           class           1          6
+Program                        class           1          3
+ResultadoEstadistico           record          0          1
+----------------------------------------------------------------------
+Total partes: 10                              20        132        150

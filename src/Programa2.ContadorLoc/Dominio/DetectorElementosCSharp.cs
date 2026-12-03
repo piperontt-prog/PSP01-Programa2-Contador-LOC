@@ -34,7 +34,9 @@ public static class DetectorElementosCSharp
         }
 
         var textoPrevio = codigoLimpio[..coincidencia.Index];
-        if (textoPrevio.Contains('=', StringComparison.Ordinal) || textoPrevio.Contains('(', StringComparison.Ordinal))
+        if (textoPrevio.Contains('=', StringComparison.Ordinal)
+            || textoPrevio.Contains('(', StringComparison.Ordinal)
+            || textoPrevio.Contains('"', StringComparison.Ordinal))
         {
             tipoParte = string.Empty;
             nombreParte = string.Empty;

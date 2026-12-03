@@ -1,0 +1,7 @@
+$ dotnet test tests/Programa2.ContadorLoc.Tests/Programa2.ContadorLoc.Tests.csproj
+  Programa2.ContadorLoc -> C:\Users\piper\Downloads\PSP01-Programa2-Contador-LOC\src\Programa2.ContadorLoc\bin\Debug\net9.0\Programa2.ContadorLoc.dll
+  Programa2.ContadorLoc.Tests -> C:\Users\piper\Downloads\PSP01-Programa2-Contador-LOC\tests\Programa2.ContadorLoc.Tests\bin\Debug\net9.0\Programa2.ContadorLoc.Tests.dll
+Serie de pruebas para Programa2.ContadorLoc.Tests.dll (.NETCoreApp,Version=v9.0)
+1 archivos de prueba en total coincidieron con el patrón especificado.
+
+Correctas! - Con error:     0, Superado:    15, Omitido:     0, Total:    15, Duración: 106 ms

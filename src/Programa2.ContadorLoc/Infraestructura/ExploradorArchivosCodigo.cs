@@ -6,8 +6,14 @@ namespace Programa2.ContadorLoc.Infraestructura;
 /// </summary>
 public static class ExploradorArchivosCodigo
 {
+    private static readonly HashSet<string> CarpetasExcluidas = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "bin", "obj", "TestResults", ".git", ".vs"
+    };
+
     /// <summary>
-    /// Obtiene la lista ordenada de archivos .cs encontrados en la ruta especificada.
+    /// Obtiene la lista ordenada de archivos .cs encontrados en la ruta especificada,
+    /// omitiendo directorios generados como bin/ y obj/.
     /// </summary>
     public static IReadOnlyList<string> ObtenerArchivosCSharp(string ruta)
     {
@@ -33,6 +39,7 @@ public static class ExploradorArchivosCodigo
 
         var archivos = Directory
             .EnumerateFiles(ruta, "*.cs", SearchOption.AllDirectories)
+            .Where(archivo => !PerteneceACarpetaExcluida(ruta, archivo))
             .OrderBy(a => a, StringComparer.OrdinalIgnoreCase)
             .ToList();
 
@@ -42,6 +49,24 @@ public static class ExploradorArchivosCodigo
         }
 
         return archivos;
+    }
+
+    private static bool PerteneceACarpetaExcluida(string raiz, string rutaArchivo)
+    {
+        var relativa = Path.GetRelativePath(raiz, rutaArchivo);
+        var segmentos = relativa.Split(
+            [Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar],
+            StringSplitOptions.RemoveEmptyEntries);
+
+        for (var i = 0; i < segmentos.Length - 1; i++)
+        {
+            if (CarpetasExcluidas.Contains(segmentos[i]))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>

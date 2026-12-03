@@ -18,6 +18,9 @@ public sealed class LimpiadorComentarios
     {
         ArgumentNullException.ThrowIfNull(lineaOriginal);
         var resultado = new StringBuilder();
+        var enCadena = false;
+        var enCadenaLiteral = false;
+        var enCaracter = false;
         var i = 0;
 
         while (i < lineaOriginal.Length)
@@ -38,6 +41,48 @@ public sealed class LimpiadorComentarios
                 continue;
             }
 
+            if (enCadenaLiteral)
+            {
+                resultado.Append(actual);
+                if (actual == '"' && siguiente == '"')
+                {
+                    resultado.Append(siguiente);
+                    i += 2;
+                    continue;
+                }
+
+                if (actual == '"')
+                {
+                    enCadenaLiteral = false;
+                }
+
+                i++;
+                continue;
+            }
+
+            if (enCadena || enCaracter)
+            {
+                resultado.Append(actual);
+                if (actual == '\\' && i + 1 < lineaOriginal.Length)
+                {
+                    resultado.Append(siguiente);
+                    i += 2;
+                    continue;
+                }
+
+                if (enCadena && actual == '"')
+                {
+                    enCadena = false;
+                }
+                else if (enCaracter && actual == '\'')
+                {
+                    enCaracter = false;
+                }
+
+                i++;
+                continue;
+            }
+
             if (actual == '/' && siguiente == '/')
             {
                 break;
@@ -48,6 +93,24 @@ public sealed class LimpiadorComentarios
                 _enComentarioBloque = true;
                 i += 2;
                 continue;
+            }
+
+            if (actual == '@' && siguiente == '"')
+            {
+                enCadenaLiteral = true;
+                resultado.Append(actual);
+                resultado.Append(siguiente);
+                i += 2;
+                continue;
+            }
+
+            if (actual == '"')
+            {
+                enCadena = true;
+            }
+            else if (actual == '\'')
+            {
+                enCaracter = true;
             }
 
             resultado.Append(actual);

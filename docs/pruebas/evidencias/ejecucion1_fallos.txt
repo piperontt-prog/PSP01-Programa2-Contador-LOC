@@ -1,0 +1,16 @@
+$ dotnet test tests/Programa2.ContadorLoc.Tests/Programa2.ContadorLoc.Tests.csproj
+  Programa2.ContadorLoc -> C:\Users\piper\Downloads\PSP01-Programa2-Contador-LOC\src\Programa2.ContadorLoc\bin\Debug\net9.0\Programa2.ContadorLoc.dll
+  Programa2.ContadorLoc.Tests -> C:\Users\piper\Downloads\PSP01-Programa2-Contador-LOC\tests\Programa2.ContadorLoc.Tests\bin\Debug\net9.0\Programa2.ContadorLoc.Tests.dll
+[xUnit.net 00:00:00.65]     Programa2.ContadorLoc.Tests.IntegracionYAplicacionTests.CP11_ExploradorArchivos_ExcluyeCarpetasBinYObj [FAIL]
+[xUnit.net 00:00:00.65]     Programa2.ContadorLoc.Tests.AnalizadorCodigoCSharpTests.CP06_CadenaConDobleBarra_NoSeTrunca [FAIL]
+  Con error Programa2.ContadorLoc.Tests.AnalizadorCodigoCSharpTests.CP06_CadenaConDobleBarra_NoSeTrunca [1 ms]
+   Assert.Equal() Failure: Strings differ
+   Expected: "var url = "https://github.com/ejemplo";"
+   Actual:   "var url = "https:"
+[xUnit.net 00:00:00.78]     Programa2.ContadorLoc.Tests.IntegracionYAplicacionTests.CP14_ConteoPrograma1_DetectaPartesYCalculaTotalLoc [FAIL]
+  Con error Programa2.ContadorLoc.Tests.IntegracionYAplicacionTests.CP14_ConteoPrograma1_DetectaPartesYCalculaTotalLoc [99 ms]
+   Assert.Equal() Failure: Values differ
+   Expected: 10
+   Actual:   13
+
+Con error! - Con error:     3, Superado:    12, Omitido:     0, Total:    15, Duración: 328 ms
