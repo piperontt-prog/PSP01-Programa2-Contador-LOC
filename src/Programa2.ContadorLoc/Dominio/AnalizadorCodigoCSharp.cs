@@ -32,7 +32,7 @@ public static class AnalizadorCodigoCSharp
 
             if (cuentaLoc)
             {
-                totalLocArchvio++;
+                totalLocArchivo++;
                 ProcesarLineaEfectiva(limpia, abiertas, nivelLlaves, rutaArchivo, pilaPartes, partesCompletadas);
             }
 

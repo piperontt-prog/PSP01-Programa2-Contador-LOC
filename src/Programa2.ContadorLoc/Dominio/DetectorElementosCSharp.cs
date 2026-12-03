@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace Programa2.ContadorLoc.Dominio;
 
 /// <summary>
