@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="100%" height="100%">
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 20px; font-weight: bold; fill: #1e293b; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; fill: #64748b; }
+      .class-header { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: bold; fill: #ffffff; text-anchor: middle; }
+      .stereotype { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; font-style: italic; fill: #f1f5f9; text-anchor: middle; }
+      .member-text { font-family: "Cascadia Code", Consolas, monospace; font-size: 11px; fill: #1e293b; }
+      .dashed-link { stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 4,4; fill: none; marker-end: url(#arrow); }
+      .solid-link { stroke: #334155; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#64748b" />
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <rect width="1000" height="660" fill="#f8fafc" rx="8" />
+  <text x="40" y="38" class="title">Diagrama de Clases UML · PSP0.1 Programa 2 — Contador de LOC, Partes e Ítems</text>
+  <text x="40" y="60" class="subtitle">Arquitectura en 4 capas desacopladas · Analizador léxico/estructural puro en el Dominio</text>
+
+  <!-- Program -->
+  <g transform="translate(40, 85)" filter="url(#shadow)">
+    <rect width="180" height="65" rx="4" fill="#ffffff" stroke="#cbd5e1" />
+    <path d="M 0 4 Q 0 0 4 0 L 176 0 Q 180 0 180 4 L 180 26 L 0 26 Z" fill="#1e3a8a" />
+    <text x="90" y="13" class="stereotype">«entry point»</text>
+    <text x="90" y="24" class="class-header">Program</text>
+    <text x="10" y="48" class="member-text">+Main(args): int</text>
+  </g>
+
+  <!-- Aplicacion -->
+  <g transform="translate(40, 185)" filter="url(#shadow)">
+    <rect width="250" height="95" rx="4" fill="#ffffff" stroke="#cbd5e1" />
+    <path d="M 0 4 Q 0 0 4 0 L 246 0 Q 250 0 250 4 L 250 26 L 0 26 Z" fill="#b45309" />
+    <text x="125" y="13" class="stereotype">«static»</text>
+    <text x="125" y="24" class="class-header">Aplicacion</text>
+    <text x="10" y="44" class="member-text">+Exito: int = 0</text>
+    <text x="10" y="58" class="member-text">+ErrorEntrada: int = 1</text>
+    <line x1="0" y1="66" x2="250" y2="66" stroke="#e2e8f0" />
+    <text x="10" y="84" class="member-text">+Ejecutar(args, in, out): int</text>
+  </g>
+
+  <!-- ConsolaUI -->
+  <g transform="translate(40, 320)" filter="url(#shadow)">
+    <rect width="260" height="150" rx="4" fill="#ffffff" stroke="#cbd5e1" />
+    <path d="M 0 4 Q 0 0 4 0 L 256 0 Q 260 0 260 4 L 260 26 L 0 26 Z" fill="#0284c7" />
+    <text x="130" y="13" class="stereotype">«sealed»</text>
+    <text x="130" y="24" class="class-header">ConsolaUI</text>
+    <text x="10" y="44" class="member-text">-_entrada: TextReader</text>
+    <text x="10" y="58" class="member-text">-_salida: TextWriter</text>
+    <line x1="0" y1="66" x2="260" y2="66" stroke="#e2e8f0" />
+    <text x="10" y="84" class="member-text">+MostrarEncabezado(): void</text>
+    <text x="10" y="100" class="member-text">+PedirRuta(): string</text>
+    <text x="10" y="116" class="member-text">+MostrarReporte(r, anotar): void</text>
+    <text x="10" y="132" class="member-text">+MostrarError(msg): void</text>
+  </g>
+
+  <!-- ExploradorArchivosCodigo -->
+  <g transform="translate(345, 85)" filter="url(#shadow)">
+    <rect width="275" height="95" rx="4" fill="#ffffff" stroke="#cbd5e1" />
+    <path d="M 0 4 Q 0 0 4 0 L 271 0 Q 275 0 275 4 L 275 26 L 0 26 Z" fill="#7e22ce" />
+    <text x="137" y="13" class="stereotype">«static»</text>
+    <text x="137" y="24" class="class-header">ExploradorArchivosCodigo</text>
+    <text x="10" y="45" class="member-text">+ObtenerArchivosCSharp(ruta)</text>
+    <text x="10" y="61" class="member-text">+CargarArchivos(ruta)</text>
+    <line x1="0" y1="70" x2="275" y2="70" stroke="#e2e8f0" />
+    <text x="10" y="86" class="member-text">-EsCarpetaExcluida(dir): bool</text>
+  </g>
+
+  <!-- RutaInvalidaException -->
+  <g transform="translate(680, 85)" filter="url(#shadow)">
+    <rect width="270" height="65" rx="4" fill="#ffffff" stroke="#cbd5e1" />
+    <path d="M 0 4 Q 0 0 4 0 L 266 0 Q 270 0 270 4 L 270 26 L 0 26 Z" fill="#991b1b" />
+    <text x="135" y="13" class="stereotype">«exception»</text>
+    <text x="135" y="24" class="class-header">RutaInvalidaException</text>
+    <text x="10" y="48" class="member-text">+RutaInvalidaException(msg)</text>
+  </g>
+
+  <!-- AnalizadorCodigoCSharp -->
+  <g transform="translate(345, 220)" filter="url(#shadow)">
+    <rect width="275" height="100" rx="4" fill="#ffffff" stroke="#cbd5e1" />
+    <path d="M 0 4 Q 0 0 4 0 L 271 0 Q 275 0 275 4 L 275 26 L 0 26 Z" fill="#15803d" />
+    <text x="137" y="13" class="stereotype">«static»</text>
+    <text x="137" y="24" class="class-header">AnalizadorCodigoCSharp</text>
+    <text x="10" y="48" class="member-text">+AnalizarArchivo(ruta, lineas)</text>
+    <text x="10" y="66" class="member-text">+AnalizarPrograma(ruta, archs)</text>
+    <line x1="0" y1="75" x2="275" y2="75" stroke="#e2e8f0" />
+    <text x="10" y="91" class="member-text">Usa Pila de partes activas</text>
+  </g>
+
+  <!-- LimpiadorComentarios -->
+  <g transform="translate(680, 200)" filter="url(#shadow)">
+    <rect width="270" height="115" rx="4" fill="#ffffff" stroke="#cbd5e1" />
+    <path d="M 0 4 Q 0 0 4 0 L 266 0 Q 270 0 270 4 L 270 26 L 0 26 Z" fill="#15803d" />
+    <text x="135" y="13" class="stereotype">«sealed»</text>
+    <text x="135" y="24" class="class-header">LimpiadorComentarios</text>
+    <text x="10" y="44" class="member-text">-_enComentarioBloque: bool</text>
+    <line x1="0" y1="52" x2="270" y2="52" stroke="#e2e8f0" />
+    <text x="10" y="70" class="member-text">+LimpiarLinea(linea): string</text>
+    <text x="10" y="88" class="member-text">+ContarLlaves(codigo): (int,int)</text>
+    <text x="10" y="104" class="member-text">+EsSoloLlavesOSignos(c): bool</text>
+  </g>
+
+  <!-- DetectorElementosCSharp -->
+  <g transform="translate(680, 345)" filter="url(#shadow)">
+    <rect width="270" height="90" rx="4" fill="#ffffff" stroke="#cbd5e1" />
+    <path d="M 0 4 Q 0 0 4 0 L 266 0 Q 270 0 270 4 L 270 26 L 0 26 Z" fill="#15803d" />
+    <text x="135" y="13" class="stereotype">«static»</text>
+    <text x="135" y="24" class="class-header">DetectorElementosCSharp</text>
+    <text x="10" y="48" class="member-text">+IntentarDetectarParte(...)</text>
+    <text x="10" y="68" class="member-text">+EsDeclaracionDeItem(c): bool</text>
+  </g>
+
+  <!-- Records de Reporte -->
+  <g transform="translate(345, 370)" filter="url(#shadow)">
+    <rect width="275" height="145" rx="4" fill="#ffffff" stroke="#cbd5e1" />
+    <path d="M 0 4 Q 0 0 4 0 L 271 0 Q 275 0 275 4 L 275 26 L 0 26 Z" fill="#15803d" />
+    <text x="137" y="13" class="stereotype">«records inmutables»</text>
+    <text x="137" y="24" class="class-header">Modelos de Reporte</text>
+    <text x="10" y="46" class="member-text">• ReportePrograma(TotalLoc,...)</text>
+    <text x="10" y="66" class="member-text">• ReporteArchivo(Ruta, Loc,...)</text>
+    <text x="10" y="86" class="member-text">• ParteContada(Nombre, Tipo,</text>
+    <text x="10" y="102" class="member-text">    CantidadItems, TamanoLoc)</text>
+    <text x="10" y="124" class="member-text">• LineaAnotada(Fisico, Loc, Txt)</text>
+  </g>
+
+  <!-- Conexiones -->
+  <path d="M 130 150 L 130 185" class="dashed-link" />
+  <path d="M 165 280 L 165 320" class="dashed-link" />
+  <path d="M 290 220 L 345 140" class="dashed-link" />
+  <path d="M 290 245 L 345 260" class="dashed-link" />
+  <path d="M 620 120 L 680 120" class="dashed-link" />
+  <path d="M 620 260 L 680 250" class="dashed-link" />
+  <path d="M 620 295 L 680 380" class="dashed-link" />
+  <path d="M 480 320 L 480 370" class="solid-link" />
+</svg>
